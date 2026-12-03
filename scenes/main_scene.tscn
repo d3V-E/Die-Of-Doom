@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://biigwwdqi7odf"]
+
+[node name="Main Scene" type="Node2D" unique_id=1019191158]
+
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=943554332]
