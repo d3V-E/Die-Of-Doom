@@ -126,4 +126,9 @@ func _on_confirm_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(cconf , "scale" , Vector2(1 , 1), .1)
 	if mode == "RAM":
-		pass
+		vramalloc()
+
+
+
+func vramalloc():
+	mode = "VRAM"
