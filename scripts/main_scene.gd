@@ -7,7 +7,7 @@ extends Node2D
 @onready var vrammv:Sprite2D = $"Canvas/Convert/C VRAM icon"
 @onready var cpumv:Sprite2D = $"Canvas/Convert/C CPU icon"
 @onready var cconf:TextureButton = $Canvas/Convert/Confirm
-
+@onready var roll:TextureButton = $Canvas/Roll
 
 
 
@@ -17,13 +17,17 @@ var threadunit := []
 var ramchoose = 1
 var allocmode = "RAM"
 var mode = "NORMAL"
+var vramchoose = 0
+var cpuchoose = 0
 
 func _ready():
 	cplus.pivot_offset = cplus.size / 2
 	cminus.pivot_offset = cminus.size / 2
 	cconf.pivot_offset = cconf.size / 2
+	roll.pivot_offset = roll.size / 2
 	addmenu.visible = true
 	ramalloc()
+
 
 
 
@@ -85,6 +89,14 @@ func _on_plus_button_up():
 		if mode == "NORMAL":
 			ramchoose += 1
 			$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
+	if allocmode == "VRAM":
+		if mode == "NORMAL":
+			vramchoose += 1
+			$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
+	if allocmode == "CPU":
+		if mode == "NORMAL":
+			cpuchoose += 1
+			$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
 
 
 
@@ -107,7 +119,17 @@ func _on_minus_button_up():
 		if mode == "NORMAL":
 			if ramchoose > 0:
 				ramchoose -= 1
-				$Canvas/Convert/Quantity.TEXT = str(ramchoose) + " GB"
+				$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
+	if allocmode == "VRAM":
+		if mode == "NORMAL":
+			if vramchoose > 0:
+				vramchoose -= 1
+				$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
+	if allocmode == "CPU":
+		if mode == "NORMAL":
+			if cpuchoose > 0:
+				cpuchoose -= 1
+				$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
 
 
 
@@ -125,10 +147,45 @@ func _on_confirm_button_down():
 func _on_confirm_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(cconf , "scale" , Vector2(1 , 1), .1)
-	if mode == "RAM":
+	if allocmode == "RAM":
 		vramalloc()
+	elif allocmode == "VRAM":
+		cpualloc()
+	elif allocmode == "CPU":
+		addmenu.visible = false
 
 
 
 func vramalloc():
-	mode = "VRAM"
+	allocmode = "VRAM"
+	rammv.visible = false
+	vrammv.visible = true
+	cpumv.visible = false
+	$"Canvas/Convert/Sub Header".text = "VRAM ALLOCATION"
+	if mode == "NORMAL":
+		$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
+
+
+func cpualloc():
+	allocmode = "CPU"
+	rammv.visible = false
+	vrammv.visible = false
+	cpumv.visible = true
+	$"Canvas/Convert/Sub Header".text = "CPU ALLOCATION"
+	if mode == "NORMAL":
+		$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
+
+
+
+
+func _on_roll_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(roll ,"scale" , Vector2(.9 , .9), .1)
+
+
+
+
+
+func _on_roll_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(roll , "scale" , Vector2(1 , 1), .1)

@@ -10,6 +10,13 @@
 [ext_resource type="Texture2D" uid="uid://b0k6wsugn5akh" path="res://assets/CPU icon.png" id="8_si52b"]
 [ext_resource type="Texture2D" uid="uid://dmyxi5jqyc6or" path="res://assets/VRAM icon.png" id="9_01n6w"]
 [ext_resource type="Texture2D" uid="uid://cvhkm6dtfq6rd" path="res://assets/Green button.png" id="10_6u1mn"]
+[ext_resource type="Texture2D" uid="uid://bor718xas6tyt" path="res://assets/1.png" id="11_6u1mn"]
+[ext_resource type="Texture2D" uid="uid://b0q3d3ru8sbdi" path="res://assets/2.png" id="12_bcnxi"]
+[ext_resource type="Texture2D" uid="uid://bfe7ndv4pgo21" path="res://assets/3.png" id="13_7nt27"]
+[ext_resource type="Texture2D" uid="uid://bnxfgojnx24sl" path="res://assets/4.png" id="14_k6f3i"]
+[ext_resource type="Texture2D" uid="uid://dc4p8rqhmetg1" path="res://assets/5.png" id="15_xdqt8"]
+[ext_resource type="Texture2D" uid="uid://dqhhj1cixkape" path="res://assets/6.png" id="16_adb74"]
+[ext_resource type="Texture2D" uid="uid://dqybdmvc7ekdy" path="res://assets/Roll Button.png" id="17_58gk3"]
 
 [sub_resource type="Animation" id="Animation_pw63i"]
 length = 0.001
@@ -92,6 +99,7 @@ texture = ExtResource("1_w2twt")
 libraries/ = SubResource("AnimationLibrary_rt2n2")
 
 [node name="Convert" type="Sprite2D" parent="Canvas" unique_id=887173017]
+visible = false
 position = Vector2(640, 360)
 texture = ExtResource("3_6wevv")
 
@@ -170,9 +178,56 @@ grow_vertical = 0
 texture_normal = ExtResource("10_6u1mn")
 stretch_mode = 0
 
+[node name="1" type="Sprite2D" parent="Canvas" unique_id=407265972]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("11_6u1mn")
+
+[node name="2" type="Sprite2D" parent="Canvas" unique_id=789737750]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("12_bcnxi")
+
+[node name="3" type="Sprite2D" parent="Canvas" unique_id=627367843]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("13_7nt27")
+
+[node name="4" type="Sprite2D" parent="Canvas" unique_id=979835539]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("14_k6f3i")
+
+[node name="5" type="Sprite2D" parent="Canvas" unique_id=24812385]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("15_xdqt8")
+
+[node name="6" type="Sprite2D" parent="Canvas" unique_id=779896487]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("16_adb74")
+
+[node name="Roll" type="TextureButton" parent="Canvas" unique_id=1910211166]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -190.0
+offset_right = 134.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("17_58gk3")
+stretch_mode = 0
+
 [connection signal="button_down" from="Canvas/Convert/Plus" to="." method="_on_plus_button_down"]
 [connection signal="button_up" from="Canvas/Convert/Plus" to="." method="_on_plus_button_up"]
 [connection signal="button_down" from="Canvas/Convert/Minus" to="." method="_on_minus_button_down"]
 [connection signal="button_up" from="Canvas/Convert/Minus" to="." method="_on_minus_button_up"]
 [connection signal="button_down" from="Canvas/Convert/Confirm" to="." method="_on_confirm_button_down"]
 [connection signal="button_up" from="Canvas/Convert/Confirm" to="." method="_on_confirm_button_up"]
+[connection signal="button_down" from="Canvas/Roll" to="." method="_on_roll_button_down"]
+[connection signal="button_up" from="Canvas/Roll" to="." method="_on_roll_button_up"]
