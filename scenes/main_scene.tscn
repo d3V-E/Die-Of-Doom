@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://c4exd2u6yb1f5" path="res://scripts/main_scene.gd" id="1_pw63i"]
 [ext_resource type="Texture2D" uid="uid://bmus5qmp6em6w" path="res://assets/Background.png" id="1_w2twt"]
+[ext_resource type="Texture2D" uid="uid://dcgagokyboc07" path="res://assets/Convert.png" id="3_6wevv"]
+[ext_resource type="FontFile" uid="uid://c23aew1wj6p5r" path="res://assets/VT323-Regular.ttf" id="4_e1cbu"]
+[ext_resource type="Texture2D" uid="uid://cjqtc5wfcm3sm" path="res://assets/plus.png" id="5_mngbo"]
+[ext_resource type="Texture2D" uid="uid://df8s1ydi0yegn" path="res://assets/minus.png" id="6_4w45t"]
+[ext_resource type="Texture2D" uid="uid://cabyf4cqb8so6" path="res://assets/RAM icon.png" id="7_r6p65"]
+[ext_resource type="Texture2D" uid="uid://b0k6wsugn5akh" path="res://assets/CPU icon.png" id="8_si52b"]
+[ext_resource type="Texture2D" uid="uid://dmyxi5jqyc6or" path="res://assets/VRAM icon.png" id="9_01n6w"]
+[ext_resource type="Texture2D" uid="uid://cvhkm6dtfq6rd" path="res://assets/Green button.png" id="10_6u1mn"]
 
 [sub_resource type="Animation" id="Animation_pw63i"]
 length = 0.001
@@ -82,3 +90,89 @@ texture = ExtResource("1_w2twt")
 
 [node name="Background Animation" type="AnimationPlayer" parent="Canvas/Background" unique_id=419592237]
 libraries/ = SubResource("AnimationLibrary_rt2n2")
+
+[node name="Convert" type="Sprite2D" parent="Canvas" unique_id=887173017]
+position = Vector2(640, 360)
+texture = ExtResource("3_6wevv")
+
+[node name="Header" type="RichTextLabel" parent="Canvas/Convert" unique_id=167676584]
+offset_left = -376.0
+offset_top = -279.0
+offset_right = 374.0
+offset_bottom = -204.0
+theme_override_fonts/normal_font = ExtResource("4_e1cbu")
+theme_override_font_sizes/normal_font_size = 64
+text = "SYSTEM RESOURCES ALLOCATION"
+vertical_alignment = 1
+
+[node name="Sub Header" type="RichTextLabel" parent="Canvas/Convert" unique_id=1632358276]
+offset_left = -374.0
+offset_top = -173.0
+offset_right = 363.0
+offset_bottom = -120.0
+theme_override_fonts/normal_font = ExtResource("4_e1cbu")
+theme_override_font_sizes/normal_font_size = 46
+text = "RAM ALLOCATION
+"
+
+[node name="Quantity" type="RichTextLabel" parent="Canvas/Convert" unique_id=1655342462]
+offset_left = -350.0
+offset_top = -92.0
+offset_right = 206.0
+offset_bottom = -33.0
+theme_override_fonts/normal_font = ExtResource("4_e1cbu")
+theme_override_font_sizes/normal_font_size = 50
+text = "0 GB"
+
+[node name="Plus" type="TextureButton" parent="Canvas/Convert" unique_id=753427393]
+offset_left = -369.0
+offset_top = -19.0
+offset_right = -295.0
+offset_bottom = 55.0
+texture_normal = ExtResource("5_mngbo")
+stretch_mode = 0
+
+[node name="Minus" type="TextureButton" parent="Canvas/Convert" unique_id=585606727]
+offset_left = -281.0
+offset_top = -19.0
+offset_right = -207.0
+offset_bottom = 55.0
+texture_normal = ExtResource("6_4w45t")
+stretch_mode = 0
+
+[node name="C RAM icon" type="Sprite2D" parent="Canvas/Convert" unique_id=1990252927]
+position = Vector2(289, 73)
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("7_r6p65")
+
+[node name="C CPU icon" type="Sprite2D" parent="Canvas/Convert" unique_id=744099824]
+position = Vector2(289, 73)
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("8_si52b")
+
+[node name="C VRAM icon" type="Sprite2D" parent="Canvas/Convert" unique_id=1611270425]
+position = Vector2(289, 73)
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("9_01n6w")
+
+[node name="Confirm" type="TextureButton" parent="Canvas/Convert" unique_id=53233840]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -530.90906
+offset_top = -414.0
+offset_right = -269.0909
+offset_bottom = -324.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("10_6u1mn")
+stretch_mode = 0
+
+[connection signal="button_down" from="Canvas/Convert/Plus" to="." method="_on_plus_button_down"]
+[connection signal="button_up" from="Canvas/Convert/Plus" to="." method="_on_plus_button_up"]
+[connection signal="button_down" from="Canvas/Convert/Minus" to="." method="_on_minus_button_down"]
+[connection signal="button_up" from="Canvas/Convert/Minus" to="." method="_on_minus_button_up"]
+[connection signal="button_down" from="Canvas/Convert/Confirm" to="." method="_on_confirm_button_down"]
+[connection signal="button_up" from="Canvas/Convert/Confirm" to="." method="_on_confirm_button_up"]
