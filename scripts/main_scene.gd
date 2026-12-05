@@ -37,8 +37,9 @@ extends Node2D
 @onready var gback = $Canvas/BackgroundOp1
 @onready var stats = $Canvas/Stats
 
+@onready var statui = $"Canvas/Stats UI"
 
-
+@onready var closrst = $"Canvas/Stats UI/Close"
 
 
 const save_path = "user://userdata.save"
@@ -98,6 +99,7 @@ func _ready():
 	stats.pivot_offset = stats.size / 2
 	cconf.pivot_offset = cconf.size / 2
 	roll.pivot_offset = roll.size / 2
+	closrst.pivot_offset = closrst.size / 2
 	gback.visible = false
 	addmenu.visible = true
 	hmainui()
@@ -522,3 +524,25 @@ func _on_stats_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(stats , "scale" , Vector2(1 , 1), .1)
 	hmainui()
+	statui.visible = true
+	$"Canvas/Stats UI/Content".text = cpuname + "\n" + gpuname
+
+
+
+var cpuname = OS.get_processor_name()
+var gpuname = RenderingServer.get_video_adapter_name()
+
+
+
+
+func _on_close_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(closrst , "scale" , Vector2(.9 ,.9) ,.1)
+
+
+
+
+func _on_close_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(closrst , "scale" , Vector2(1 ,1) ,.1)
+	statui.visible = false

@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bqqui2rv5rsit"]
+
+[ext_resource type="Script" uid="uid://cosbuxgrkc4fj" path="res://scripts/home_screen.gd" id="1_ked1l"]
+[ext_resource type="Texture2D" uid="uid://bmus5qmp6em6w" path="res://assets/Background.png" id="1_lapbl"]
+[ext_resource type="Texture2D" uid="uid://cabyf4cqb8so6" path="res://assets/RAM icon.png" id="3_b02wa"]
+[ext_resource type="FontFile" uid="uid://c23aew1wj6p5r" path="res://assets/VT323-Regular.ttf" id="4_15ihl"]
+[ext_resource type="Texture2D" uid="uid://byltdj781s7va" path="res://assets/Bottom.png" id="5_airqx"]
+[ext_resource type="Texture2D" uid="uid://dm7nj46uhrma3" path="res://assets/Top.png" id="6_ii2s2"]
+[ext_resource type="Texture2D" uid="uid://dpn1myddg24nj" path="res://assets/Indicator.png" id="7_b02wa"]
+
+[sub_resource type="Animation" id="Animation_f8xo1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Top:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(545, 273)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Bottom:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(733, 434)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Title:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(405, 779.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../RamIcon:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(627.00006, -168.99992)]
+}
+
+[sub_resource type="Animation" id="Animation_j4lmq"]
+resource_name = "Starter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Top:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-79, 273), Vector2(545, 273)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Bottom:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1397, 434), Vector2(733, 434)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Title:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(405, 779.5), Vector2(405, 303.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../RamIcon:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(627.00006, -168.99992), Vector2(627.00006, 359)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x8ck5"]
+_data = {
+&"RESET": SubResource("Animation_f8xo1"),
+&"Starter": SubResource("Animation_j4lmq")
+}
+
+[node name="Home screen" type="Node2D" unique_id=2101414563]
+script = ExtResource("1_ked1l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2071894050]
+
+[node name="Background" type="Sprite2D" parent="CanvasLayer" unique_id=533414309]
+position = Vector2(638, 360)
+scale = Vector2(1, 0.24930556)
+texture = ExtResource("1_lapbl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Background" unique_id=1242108101]
+libraries/ = SubResource("AnimationLibrary_x8ck5")
+
+[node name="RamIcon" type="Sprite2D" parent="CanvasLayer" unique_id=199803948]
+position = Vector2(627.00006, -168.99992)
+scale = Vector2(8.25, 8.25)
+texture = ExtResource("3_b02wa")
+
+[node name="Title" type="RichTextLabel" parent="CanvasLayer" unique_id=151421675]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -235.0
+offset_top = 419.5
+offset_right = 235.0
+offset_bottom = 524.49994
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.73256785, 0, 0.022017892, 1)
+theme_override_fonts/normal_font = ExtResource("4_15ihl")
+theme_override_font_sizes/normal_font_size = 72
+text = "DIE OF DOOM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bottom" type="Sprite2D" parent="CanvasLayer" unique_id=925836331]
+position = Vector2(733, 434)
+texture = ExtResource("5_airqx")
+
+[node name="Top" type="Sprite2D" parent="CanvasLayer" unique_id=596235251]
+position = Vector2(545, 273)
+texture = ExtResource("6_ii2s2")
+
+[node name="Particles" type="CPUParticles2D" parent="CanvasLayer" unique_id=1353980587]
+position = Vector2(637, 0)
+amount = 10
+texture = ExtResource("7_b02wa")
+lifetime = 1.5
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)

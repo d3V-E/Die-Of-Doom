@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://1prvuchp68ve" path="res://assets/Background op1.png" id="21_xdqt8"]
 [ext_resource type="Texture2D" uid="uid://demkxvhcp52oa" path="res://assets/Temp Holder.png" id="22_58gk3"]
 [ext_resource type="Texture2D" uid="uid://ddxv3oplmpu2m" path="res://assets/Shop Option.png" id="23_to7gp"]
+[ext_resource type="Texture2D" uid="uid://bglkjkncjp5tl" path="res://assets/Close.png" id="24_to7gp"]
 
 [sub_resource type="Animation" id="Animation_pw63i"]
 length = 0.001
@@ -345,9 +346,31 @@ texture_normal = ExtResource("22_58gk3")
 stretch_mode = 0
 
 [node name="Stats UI" type="Sprite2D" parent="Canvas" unique_id=190101002]
-position = Vector2(640, 360)
+visible = false
+position = Vector2(640, 411.00003)
 scale = Vector2(2.9833333, 2.9833336)
 texture = ExtResource("23_to7gp")
+
+[node name="Content" type="RichTextLabel" parent="Canvas/Stats UI" unique_id=1319499277]
+offset_left = -96.871506
+offset_top = -32.17878
+offset_right = 96.5363
+offset_bottom = 55.418983
+
+[node name="Header" type="RichTextLabel" parent="Canvas/Stats UI" unique_id=1963883605]
+offset_left = -96.871506
+offset_top = -54.30168
+offset_right = 96.5363
+offset_bottom = -30.16761
+text = "DEVICE INFO"
+
+[node name="Close" type="TextureButton" parent="Canvas/Stats UI" unique_id=156335597]
+offset_left = 63.016754
+offset_top = -54.636875
+offset_right = 95.865906
+offset_bottom = -21.96648
+texture_normal = ExtResource("24_to7gp")
+stretch_mode = 0
 
 [connection signal="timeout" from="Canvas/Background/Checker 1 Second" to="." method="_on_checker_1_second_timeout"]
 [connection signal="button_down" from="Canvas/Convert/Plus" to="." method="_on_plus_button_down"]
@@ -360,3 +383,5 @@ texture = ExtResource("23_to7gp")
 [connection signal="button_up" from="Canvas/Roll" to="." method="_on_roll_button_up"]
 [connection signal="button_down" from="Canvas/Stats" to="." method="_on_stats_button_down"]
 [connection signal="button_up" from="Canvas/Stats" to="." method="_on_stats_button_up"]
+[connection signal="button_down" from="Canvas/Stats UI/Close" to="." method="_on_close_button_down"]
+[connection signal="button_up" from="Canvas/Stats UI/Close" to="." method="_on_close_button_up"]
