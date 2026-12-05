@@ -9,7 +9,18 @@ extends Node2D
 @onready var cconf:TextureButton = $Canvas/Convert/Confirm
 @onready var roll:TextureButton = $Canvas/Roll
 
+@onready var f1:Sprite2D = $"Canvas/1"
+@onready var f2:Sprite2D = $"Canvas/2"
+@onready var f3:Sprite2D = $"Canvas/3"
+@onready var f4:Sprite2D = $"Canvas/4"
+@onready var f5:Sprite2D = $"Canvas/5"
+@onready var f6:Sprite2D = $"Canvas/6"
+@onready var rollctext:RichTextLabel = $"Canvas/Roll Counter"
 
+
+
+
+const save_path = "user://userdata.save"
 
 var ramunit:Array[PackedByteArray] = []
 var vramunit: Array[ImageTexture] = []
@@ -19,13 +30,44 @@ var allocmode = "RAM"
 var mode = "NORMAL"
 var vramchoose = 0
 var cpuchoose = 0
+var highroll = 0
+var currentroll = 0
+
+
+signal highroll_changed
+
+func save_data():
+	var data = {
+		"highroll" : highroll
+	}
+	var file = FileAccess.open(save_path , FileAccess.WRITE)
+	file.store_var(data)
+	file.close()
+
+
+
+func load_data():
+	if FileAccess.file_exists(save_path):
+		var file = FileAccess.open(save_path , FileAccess.READ)
+		var data = file.get_var()
+		file.close()
+		if typeof(data) == TYPE_DICTIONARY:
+			highroll = data.get("highroll" , 0)
+	else:
+		save_data()
+
+
+
+
 
 func _ready():
+	load_data()
 	cplus.pivot_offset = cplus.size / 2
 	cminus.pivot_offset = cminus.size / 2
 	cconf.pivot_offset = cconf.size / 2
 	roll.pivot_offset = roll.size / 2
 	addmenu.visible = true
+	hmainui()
 	ramalloc()
 
 
@@ -153,6 +195,7 @@ func _on_confirm_button_up():
 		cpualloc()
 	elif allocmode == "CPU":
 		addmenu.visible = false
+		smainui()
 
 
 
@@ -189,3 +232,46 @@ func _on_roll_button_down():
 func _on_roll_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(roll , "scale" , Vector2(1 , 1), .1)
+	rolldie()
+	currentroll += 1
+	rollctext.text = str(currentroll)
+	if currentroll > highroll:
+		emit_signal("highroll_changed")
+		save_data()
+
+
+func rolldie():
+	var f = randi_range(1 , 6)
+	f1.visible = false
+	f2.visible = false
+	f3.visible = false
+	f4.visible = false
+	f5.visible = false
+	f6.visible = false
+	if f == 1:
+		f1.visible = true
+	elif f == 2:
+		f2.visible = true
+	elif f == 3:
+		f3.visible = true
+	elif f == 4:
+		f4.visible = true
+	elif f == 5:
+		f5.visible = true
+	elif f == 6:
+		f6.visible = true
+
+
+func hmainui():
+	f1.visible = false
+	f2.visible = false
+	f3.visible = false
+	f4.visible = false
+	f5.visible = false
+	f6.visible = false
+	roll.visible = false
+	rollctext.visible = false
+
+func smainui():
+	roll.visible = true
+	rollctext.visible = true
