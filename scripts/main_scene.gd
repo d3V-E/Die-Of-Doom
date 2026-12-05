@@ -8,7 +8,7 @@ extends Node2D
 @onready var cpumv:Sprite2D = $"Canvas/Convert/C CPU icon"
 @onready var cconf:TextureButton = $Canvas/Convert/Confirm
 @onready var roll:TextureButton = $Canvas/Roll
-
+@onready var animat:AnimationPlayer = $"Canvas/Background/Background Animation"
 @onready var f1:Sprite2D = $"Canvas/1"
 @onready var f2:Sprite2D = $"Canvas/2"
 @onready var f3:Sprite2D = $"Canvas/3"
@@ -16,7 +16,7 @@ extends Node2D
 @onready var f5:Sprite2D = $"Canvas/5"
 @onready var f6:Sprite2D = $"Canvas/6"
 @onready var rollctext:RichTextLabel = $"Canvas/Roll Counter"
-
+@onready var hstt:RichTextLabel = $"Canvas/High Score Counter"
 
 
 
@@ -36,6 +36,9 @@ var currentvram = 0
 var currentram = 0
 var currentcpu = 0
 var sthread = false
+var stag1 = false
+var stag2 = false
+var stag3 = false
 
 
 
@@ -67,6 +70,7 @@ func load_data():
 
 func _ready():
 	load_data()
+	hstt.text = "-HIGH SCORE = " + str(highroll)
 	cplus.pivot_offset = cplus.size / 2
 	cminus.pivot_offset = cminus.size / 2
 	cconf.pivot_offset = cconf.size / 2
@@ -242,6 +246,7 @@ func _on_roll_button_up():
 	rollctext.text = str(currentroll)
 	if currentroll > highroll:
 		highroll = currentroll
+		hstt.text = "-HIGH SCORE = " + str(highroll)
 		emit_signal("highroll_changed")
 		save_data()
 
@@ -258,13 +263,16 @@ func rolldie():
 		f1.visible = true
 		if mode == "NORMAL":
 			if vramchoose > currentvram:
-				addvram(1024)
+				var y = min(1 , vramchoose - currentvram)
+				addvram(y * 1024)
 				currentvram += 1
 			elif ramchoose > currentram:
-				addram(1024)
+				var y = min(1 , ramchoose - currentram)
+				addram(y * 1024)
 				currentram += 1
 			elif cpuchoose > currentcpu:
-				addthread(1)
+				var y = min(1 , cpuchoose - currentcpu)
+				addthread(y * 1)
 				currentcpu += 1
 			elif cpuchoose == 0:
 				gameover()
@@ -272,34 +280,60 @@ func rolldie():
 		f2.visible = true
 		if mode == "NORMAL":
 			if vramchoose > currentvram:
-				addvram(2048)
-				currentvram += 1
+				var y = min(2 , vramchoose - currentvram)
+				addvram(y * 1024)
+				currentvram += y
 			elif ramchoose > currentram:
-				addram(2048)
-				currentram += 1
+				var y = min(2 , ramchoose - currentram)
+				addram(y * 1024)
+				currentram += y
 			elif cpuchoose > currentcpu:
-				addthread(2)
-				currentcpu += 1
+				var y = min(2 , cpuchoose - currentcpu)
+				addthread(y * 1)
+				currentcpu += y
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 3:
 		f3.visible = true
 		if mode == "NORMAL":
 			if vramchoose > currentvram:
-				addvram(3072)
-				currentvram += 1
+				var y = min(3 , vramchoose - currentvram)
+				addvram(y * 1024)
+				currentvram += y
 			elif ramchoose > currentram:
-				addram(3072)
-				currentram += 1
+				var y = min(3 , ramchoose - currentram)
+				addram(y * 1024)
+				currentram += y
 			elif cpuchoose > currentcpu:
-				addthread(3)
-				currentcpu += 1
+				var y = min(3 , cpuchoose - currentcpu)
+				addthread(y * 1)
+				currentcpu += y
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 4:
 		f4.visible = true
+		if mode == "NORMAL":
+			if vramchoose > currentvram:
+				frvram(1024)
+				currentvram -= 1
+			elif ramchoose > currentram:
+				frram(1024)
+				currentram -= 1
+			elif cpuchoose > currentcpu:
+				frthreads(1)
+				currentcpu -= 1
 	elif f == 5:
 		f5.visible = true
+		if mode == "NORMAL":
+			if vramchoose > currentvram:
+				frvram(2048)
+				currentvram -= 2
+			elif ramchoose > currentram:
+				frram(2048)
+				currentram -= 2
+			elif cpuchoose > currentcpu:
+				frthreads(2)
+				currentcpu -= 2
 	elif f == 6:
 		f6.visible = true
 
@@ -313,10 +347,12 @@ func hmainui():
 	f6.visible = false
 	roll.visible = false
 	rollctext.visible = false
+	hstt.visible = false
 
 func smainui():
 	roll.visible = true
 	rollctext.visible = true
+	hstt.visible = true
 
 
 func gameover():
@@ -325,14 +361,18 @@ func gameover():
 
 
 func frram(ramf :int):
-	for l in range(ramf):
+	@warning_ignore("integer_division")
+	var ramfg = ramf / 1024
+	for l in range(ramfg):
 		if ramunit.size() > 0:
 			ramunit.pop_back()
 			currentram = max(0 , currentram - 1)
 
 
 func frvram(vramf :int):
-	for g in range(vramf):
+	@warning_ignore("integer_division")
+	var vramfg = vramf / 1024
+	for g in range(vramfg):
 		if vramunit.size() > 0:
 			vramunit.pop_back()
 			currentvram = max(0 , currentvram - 1)
@@ -346,3 +386,15 @@ func frthreads(threadsf :int):
 			j.wait_to_finish()
 			currentcpu = max(0 , currentcpu - 1)
 	sthread = false
+
+
+func _on_checker_1_second_timeout():
+	if currentroll >= 15 and stag1 == false:
+		animat.play("Stage 1")
+		stag1 = true
+	if currentroll >= 45 and stag2 == false:
+		animat.play("Stage 2")
+		stag2 = true
+	if currentroll >= 100 and stag3 == false:
+		animat.play("Stage 3")
+		stag3 = true
