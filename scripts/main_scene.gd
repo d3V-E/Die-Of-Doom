@@ -34,6 +34,11 @@ extends Node2D
 @onready var vrami = $Canvas/GpuIcon
 
 @onready var info = $Canvas/Info
+@onready var gback = $Canvas/BackgroundOp1
+@onready var stats = $Canvas/Stats
+
+
+
 
 
 const save_path = "user://userdata.save"
@@ -90,8 +95,10 @@ func _ready():
 	hstt.text = "-HIGH SCORE = " + str(highroll)
 	cplus.pivot_offset = cplus.size / 2
 	cminus.pivot_offset = cminus.size / 2
+	stats.pivot_offset = stats.size / 2
 	cconf.pivot_offset = cconf.size / 2
 	roll.pivot_offset = roll.size / 2
+	gback.visible = false
 	addmenu.visible = true
 	hmainui()
 	ramalloc()
@@ -108,11 +115,15 @@ func addram(cram: int):
 
 
 func addvram(vram: int):
-	var vramunitc := int(sqrt(vram * 262144))
-	var imgload := Image.create(vramunitc , vramunitc , false , Image.FORMAT_RGBA8)
-	imgload.fill(Color.WHITE)
-	var load2 := ImageTexture.create_from_image(imgload)
-	vramunit.append(load2)
+	@warning_ignore("integer_division")
+	var vac := int(vram / 16)
+	if vac < 1:
+		vac = 1
+	for za in range(vac):
+		var imgload := Image.create(2048, 2048 , false , Image.FORMAT_RGBA8)
+		imgload.fill(Color.WHITE)
+		var load2 := ImageTexture.create_from_image(imgload)
+		vramunit.append(load2)
 
 
 
@@ -293,7 +304,7 @@ func rolldie():
 				var y = min(1 , cpuchoose - currentcpu)
 				addthread(y * 1)
 				currentcpu += y
-				info.text = str(y) + "CPU THREAD ADDED"
+				info.text = str(y) + " CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 2:
@@ -313,7 +324,7 @@ func rolldie():
 				var y = min(2 , cpuchoose - currentcpu)
 				addthread(y * 1)
 				currentcpu += y
-				info.text = str(y) + "CPU THREAD ADDED"
+				info.text = str(y) + " CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 3:
@@ -333,7 +344,7 @@ func rolldie():
 				var y = min(3 , cpuchoose - currentcpu)
 				addthread(y * 1)
 				currentcpu += y
-				info.text = str(y) + "CPU THREAD ADDED"
+				info.text = str(y) + " CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 4:
@@ -407,7 +418,8 @@ func smainui():
 	info.visible = true
 
 func gameover():
-	print("holder")
+	hmainui()
+	gback.visible = true
 
 
 
@@ -422,7 +434,7 @@ func frram(ramf :int):
 
 func frvram(vramf :int):
 	@warning_ignore("integer_division")
-	var vramfg = vramf / 1024
+	var vramfg = vramf / 16
 	for g in range(vramfg):
 		if vramunit.size() > 0:
 			vramunit.pop_back()
@@ -495,3 +507,18 @@ func indicatorupd():
 			g1.visible = true
 	else:
 		g1.visible = true
+
+
+
+func _on_stats_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(stats , "scale" , Vector2(.9 ,.9), .1)
+
+
+
+
+
+func _on_stats_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(stats , "scale" , Vector2(1 , 1), .1)
+	hmainui()
