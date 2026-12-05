@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cickpxclx7tpe"]
+
+[ext_resource type="Script" uid="uid://c0t7sj3q71ewx" path="res://scripts/disclaimer.gd" id="1_s0hcq"]
+[ext_resource type="Texture2D" uid="uid://bmus5qmp6em6w" path="res://assets/Background.png" id="2_ci7vm"]
+[ext_resource type="Texture2D" uid="uid://dm7nj46uhrma3" path="res://assets/Top.png" id="3_1xi3u"]
+[ext_resource type="Texture2D" uid="uid://byltdj781s7va" path="res://assets/Bottom.png" id="4_wyjft"]
+[ext_resource type="Texture2D" uid="uid://dpn1myddg24nj" path="res://assets/Indicator.png" id="5_i650a"]
+[ext_resource type="FontFile" uid="uid://c23aew1wj6p5r" path="res://assets/VT323-Regular.ttf" id="6_7jyfi"]
+
+[node name="Disclaimer" type="Node2D" unique_id=549520244]
+script = ExtResource("1_s0hcq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=78720938]
+
+[node name="Background" type="Sprite2D" parent="CanvasLayer" unique_id=1605959597]
+position = Vector2(640, 359.99997)
+scale = Vector2(1, 0.25)
+texture = ExtResource("2_ci7vm")
+
+[node name="Top" type="Sprite2D" parent="CanvasLayer" unique_id=1426708497]
+position = Vector2(441, 208)
+texture = ExtResource("3_1xi3u")
+
+[node name="Top2" type="Sprite2D" parent="CanvasLayer/Top" unique_id=409271785]
+position = Vector2(96, 0)
+texture = ExtResource("3_1xi3u")
+
+[node name="Top3" type="Sprite2D" parent="CanvasLayer/Top" unique_id=1996881254]
+position = Vector2(192, 0)
+texture = ExtResource("3_1xi3u")
+
+[node name="Top4" type="Sprite2D" parent="CanvasLayer/Top" unique_id=1537286074]
+position = Vector2(288, -1)
+texture = ExtResource("3_1xi3u")
+
+[node name="Top5" type="Sprite2D" parent="CanvasLayer/Top" unique_id=1520407474]
+position = Vector2(384, -1)
+texture = ExtResource("3_1xi3u")
+
+[node name="Lower" type="Sprite2D" parent="CanvasLayer" unique_id=2003361922]
+position = Vector2(441, 512)
+texture = ExtResource("4_wyjft")
+
+[node name="Top2" type="Sprite2D" parent="CanvasLayer/Lower" unique_id=838557438]
+position = Vector2(96, 0)
+texture = ExtResource("4_wyjft")
+
+[node name="Top3" type="Sprite2D" parent="CanvasLayer/Lower" unique_id=31691561]
+position = Vector2(192, 0)
+texture = ExtResource("4_wyjft")
+
+[node name="Top4" type="Sprite2D" parent="CanvasLayer/Lower" unique_id=1300362444]
+position = Vector2(288, -1)
+texture = ExtResource("4_wyjft")
+
+[node name="Top5" type="Sprite2D" parent="CanvasLayer/Lower" unique_id=537815748]
+position = Vector2(384, -1)
+texture = ExtResource("4_wyjft")
+
+[node name="Indicator" type="Sprite2D" parent="CanvasLayer" unique_id=131062295]
+position = Vector2(717, 254)
+texture = ExtResource("5_i650a")
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer" unique_id=1707579693]
+offset_left = 378.0
+offset_top = 234.0
+offset_right = 883.0
+offset_bottom = 484.0
+theme_override_fonts/normal_font = ExtResource("6_7jyfi")
+theme_override_font_sizes/normal_font_size = 29
+text = "DISCLAIMER
+
+THIS GAME USES SYSTEM RESOURCES AS PART OF THE GAME DO NOT OVERLOAD YOUR DEVICE AND ENSURE THAT YOU ARE MONITORING YOUR DEVICE AND ITS STATUS
+
+NOT RESPONSIBLE FOR ANY DAMAGES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Redirect" type="Timer" parent="CanvasLayer" unique_id=1334487865]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="CanvasLayer/Redirect" to="." method="_on_redirect_timeout"]

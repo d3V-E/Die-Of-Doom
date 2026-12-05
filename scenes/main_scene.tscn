@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://dc4p8rqhmetg1" path="res://assets/5.png" id="15_xdqt8"]
 [ext_resource type="Texture2D" uid="uid://dqhhj1cixkape" path="res://assets/6.png" id="16_adb74"]
 [ext_resource type="Texture2D" uid="uid://dqybdmvc7ekdy" path="res://assets/Roll Button.png" id="17_58gk3"]
+[ext_resource type="Texture2D" uid="uid://bot7n84cq86kq" path="res://assets/Green.png" id="18_k6f3i"]
+[ext_resource type="Texture2D" uid="uid://ckaae0v0scflt" path="res://assets/Yellow.png" id="19_xdqt8"]
+[ext_resource type="Texture2D" uid="uid://bos326lpi8l0y" path="res://assets/Red.png" id="20_adb74"]
 
 [sub_resource type="Animation" id="Animation_pw63i"]
 length = 0.001
@@ -245,6 +248,57 @@ theme_override_fonts/normal_font = ExtResource("4_e1cbu")
 theme_override_font_sizes/normal_font_size = 54
 text = "-HIGH SCORE = 0"
 vertical_alignment = 1
+
+[node name="CpuIcon" type="Sprite2D" parent="Canvas" unique_id=1968809164]
+position = Vector2(61.5, 516.5)
+scale = Vector2(2, 2)
+texture = ExtResource("8_si52b")
+
+[node name="Greenc" type="Sprite2D" parent="Canvas/CpuIcon" unique_id=1571532822]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("18_k6f3i")
+
+[node name="Greenc2" type="Sprite2D" parent="Canvas/CpuIcon" unique_id=1133978636]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("19_xdqt8")
+
+[node name="Greenc3" type="Sprite2D" parent="Canvas/CpuIcon" unique_id=1801245087]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("20_adb74")
+
+[node name="RamIcon" type="Sprite2D" parent="Canvas" unique_id=133208503]
+position = Vector2(61.5, 588.5)
+scale = Vector2(2, 2)
+texture = ExtResource("7_r6p65")
+
+[node name="Greenr" type="Sprite2D" parent="Canvas/RamIcon" unique_id=280134212]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("18_k6f3i")
+
+[node name="Greenr2" type="Sprite2D" parent="Canvas/RamIcon" unique_id=202571275]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("19_xdqt8")
+
+[node name="Greenr3" type="Sprite2D" parent="Canvas/RamIcon" unique_id=746445130]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("20_adb74")
+
+[node name="GpuIcon" type="Sprite2D" parent="Canvas" unique_id=819176609]
+position = Vector2(61.5, 660.5)
+scale = Vector2(2, 2)
+texture = ExtResource("9_01n6w")
+
+[node name="Greenv" type="Sprite2D" parent="Canvas/GpuIcon" unique_id=1323974761]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("18_k6f3i")
+
+[node name="Greenv2" type="Sprite2D" parent="Canvas/GpuIcon" unique_id=652575997]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("19_xdqt8")
+
+[node name="Greenv3" type="Sprite2D" parent="Canvas/GpuIcon" unique_id=1773817558]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("20_adb74")
 
 [connection signal="timeout" from="Canvas/Background/Checker 1 Second" to="." method="_on_checker_1_second_timeout"]
 [connection signal="button_down" from="Canvas/Convert/Plus" to="." method="_on_plus_button_down"]

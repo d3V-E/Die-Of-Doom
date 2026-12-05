@@ -17,7 +17,17 @@ extends Node2D
 @onready var f6:Sprite2D = $"Canvas/6"
 @onready var rollctext:RichTextLabel = $"Canvas/Roll Counter"
 @onready var hstt:RichTextLabel = $"Canvas/High Score Counter"
+@onready var g1 = $Canvas/CpuIcon/Greenc
+@onready var y1 = $Canvas/CpuIcon/Greenc2
+@onready var r1 = $Canvas/CpuIcon/Greenc3
 
+@onready var g2 = $Canvas/RamIcon/Greenr
+@onready var y2 = $Canvas/CpuIcon/Greenc2
+@onready var r2 = $Canvas/RamIcon/Greenr3
+
+@onready var g3 = $Canvas/GpuIcon/Greenv
+@onready var y3 = $Canvas/GpuIcon/Greenv2
+@onready var r3 = $Canvas/GpuIcon/Greenv3
 
 
 const save_path = "user://userdata.save"
@@ -336,6 +346,7 @@ func rolldie():
 				currentcpu -= 2
 	elif f == 6:
 		f6.visible = true
+	indicatorupd()
 
 
 func hmainui():
@@ -389,6 +400,7 @@ func frthreads(threadsf :int):
 
 
 func _on_checker_1_second_timeout():
+	indicatorupd()
 	if currentroll >= 15 and stag1 == false:
 		animat.play("Stage 1")
 		stag1 = true
@@ -398,3 +410,48 @@ func _on_checker_1_second_timeout():
 	if currentroll >= 100 and stag3 == false:
 		animat.play("Stage 3")
 		stag3 = true
+
+
+func indicatorupd():
+	g1.visible = false
+	g2.visible = false
+	g3.visible = false
+	y1.visible = false
+	y2.visible = false
+	y3.visible = false
+	r1.visible = false
+	r2.visible = false
+	r3.visible = false
+	if ramchoose > 0:
+		var xz = float(currentram) / float(ramchoose)
+		if xz >= 0.7:
+			r2.visible = true
+		elif xz >= 0.4:
+			y2.visilbe = true
+		else:
+			g2.visible = true
+	else:
+		g2.visible = true
+	
+	if vramchoose > 0:
+		var xo = float(currentvram) / float(vramchoose)
+		if xo >= 0.7:
+			r3.visible = true
+		elif xo >= 0.4:
+			y3.visilbe = true
+		else:
+			g3.visible = true
+	else:
+		g3.visible = true
+	
+	
+	if cpuchoose > 0:
+		var xt = float(currentcpu) / float(cpuchoose)
+		if xt >= 0.7:
+			r1.visible = true
+		elif xt >= 0.4:
+			y1.visilbe = true
+		else:
+			g1.visible = true
+	else:
+		g1.visible = true
