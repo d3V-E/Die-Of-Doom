@@ -32,6 +32,11 @@ var vramchoose = 0
 var cpuchoose = 0
 var highroll = 0
 var currentroll = 0
+var currentvram = 0
+var currentram = 0
+var currentcpu = 0
+var sthread = false
+
 
 
 signal highroll_changed
@@ -98,7 +103,7 @@ func addthread(threads: int):
 
 func equ():
 	var t :float = 1
-	while true:
+	while sthread != true:
 		t = sin(t) * cos(t) + 1
 
 
@@ -236,6 +241,7 @@ func _on_roll_button_up():
 	currentroll += 1
 	rollctext.text = str(currentroll)
 	if currentroll > highroll:
+		highroll = currentroll
 		emit_signal("highroll_changed")
 		save_data()
 
@@ -250,10 +256,46 @@ func rolldie():
 	f6.visible = false
 	if f == 1:
 		f1.visible = true
+		if mode == "NORMAL":
+			if vramchoose > currentvram:
+				addvram(1024)
+				currentvram += 1
+			elif ramchoose > currentram:
+				addram(1024)
+				currentram += 1
+			elif cpuchoose > currentcpu:
+				addthread(1)
+				currentcpu += 1
+			elif cpuchoose == 0:
+				gameover()
 	elif f == 2:
 		f2.visible = true
+		if mode == "NORMAL":
+			if vramchoose > currentvram:
+				addvram(2048)
+				currentvram += 1
+			elif ramchoose > currentram:
+				addram(2048)
+				currentram += 1
+			elif cpuchoose > currentcpu:
+				addthread(2)
+				currentcpu += 1
+			elif cpuchoose == 0:
+				gameover()
 	elif f == 3:
 		f3.visible = true
+		if mode == "NORMAL":
+			if vramchoose > currentvram:
+				addvram(3072)
+				currentvram += 1
+			elif ramchoose > currentram:
+				addram(3072)
+				currentram += 1
+			elif cpuchoose > currentcpu:
+				addthread(3)
+				currentcpu += 1
+			elif cpuchoose == 0:
+				gameover()
 	elif f == 4:
 		f4.visible = true
 	elif f == 5:
@@ -275,3 +317,32 @@ func hmainui():
 func smainui():
 	roll.visible = true
 	rollctext.visible = true
+
+
+func gameover():
+	print("holder")
+
+
+
+func frram(ramf :int):
+	for l in range(ramf):
+		if ramunit.size() > 0:
+			ramunit.pop_back()
+			currentram = max(0 , currentram - 1)
+
+
+func frvram(vramf :int):
+	for g in range(vramf):
+		if vramunit.size() > 0:
+			vramunit.pop_back()
+			currentvram = max(0 , currentvram - 1)
+
+
+func frthreads(threadsf :int):
+	sthread = true
+	for t in range(threadsf):
+		if threadunit.size() > 0:
+			var j: Thread = threadunit.pop_back()
+			j.wait_to_finish()
+			currentcpu = max(0 , currentcpu - 1)
+	sthread = false
