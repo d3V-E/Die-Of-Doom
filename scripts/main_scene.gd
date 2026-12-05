@@ -22,12 +22,18 @@ extends Node2D
 @onready var r1 = $Canvas/CpuIcon/Greenc3
 
 @onready var g2 = $Canvas/RamIcon/Greenr
-@onready var y2 = $Canvas/CpuIcon/Greenc2
+@onready var y2 = $Canvas/RamIcon/Greenr2
 @onready var r2 = $Canvas/RamIcon/Greenr3
 
 @onready var g3 = $Canvas/GpuIcon/Greenv
 @onready var y3 = $Canvas/GpuIcon/Greenv2
 @onready var r3 = $Canvas/GpuIcon/Greenv3
+
+@onready var cpui = $Canvas/CpuIcon
+@onready var rami = $Canvas/RamIcon
+@onready var vrami = $Canvas/GpuIcon
+
+@onready var info = $Canvas/Info
 
 
 const save_path = "user://userdata.save"
@@ -80,6 +86,7 @@ func load_data():
 
 func _ready():
 	load_data()
+	info.text = ""
 	hstt.text = "-HIGH SCORE = " + str(highroll)
 	cplus.pivot_offset = cplus.size / 2
 	cminus.pivot_offset = cminus.size / 2
@@ -275,15 +282,18 @@ func rolldie():
 			if vramchoose > currentvram:
 				var y = min(1 , vramchoose - currentvram)
 				addvram(y * 1024)
-				currentvram += 1
+				currentvram += y
+				info.text = str(y) + " GB VRAM ADDED"
 			elif ramchoose > currentram:
 				var y = min(1 , ramchoose - currentram)
 				addram(y * 1024)
-				currentram += 1
+				currentram += y
+				info.text = str(y) + " GB RAM ADDED"
 			elif cpuchoose > currentcpu:
 				var y = min(1 , cpuchoose - currentcpu)
 				addthread(y * 1)
-				currentcpu += 1
+				currentcpu += y
+				info.text = str(y) + "CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 2:
@@ -293,14 +303,17 @@ func rolldie():
 				var y = min(2 , vramchoose - currentvram)
 				addvram(y * 1024)
 				currentvram += y
+				info.text = str(y) + " GB VRAM ADDED"
 			elif ramchoose > currentram:
 				var y = min(2 , ramchoose - currentram)
 				addram(y * 1024)
 				currentram += y
+				info.text = str(y) + " GB RAM ADDED"
 			elif cpuchoose > currentcpu:
 				var y = min(2 , cpuchoose - currentcpu)
 				addthread(y * 1)
 				currentcpu += y
+				info.text = str(y) + "CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 3:
@@ -310,46 +323,59 @@ func rolldie():
 				var y = min(3 , vramchoose - currentvram)
 				addvram(y * 1024)
 				currentvram += y
+				info.text = str(y) + " GB VRAM ADDED"
 			elif ramchoose > currentram:
 				var y = min(3 , ramchoose - currentram)
 				addram(y * 1024)
 				currentram += y
+				info.text = str(y) + " GB RAM ADDED"
 			elif cpuchoose > currentcpu:
 				var y = min(3 , cpuchoose - currentcpu)
 				addthread(y * 1)
 				currentcpu += y
+				info.text = str(y) + "CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
 	elif f == 4:
 		f4.visible = true
 		if mode == "NORMAL":
-			if vramchoose > currentvram:
+			if vramchoose > 0:
 				frvram(1024)
 				currentvram -= 1
-			elif ramchoose > currentram:
+				info.text = "1 GB VRAM REMOVED"
+			elif ramchoose > 0:
 				frram(1024)
 				currentram -= 1
-			elif cpuchoose > currentcpu:
+				info.text = "1 GB RAM REMOVED"
+			elif cpuchoose > 0:
 				frthreads(1)
 				currentcpu -= 1
+				info.text = "1 CPU THREAD REMOVED"
 	elif f == 5:
 		f5.visible = true
 		if mode == "NORMAL":
-			if vramchoose > currentvram:
+			if vramchoose > 0:
 				frvram(2048)
 				currentvram -= 2
-			elif ramchoose > currentram:
+				info.text = "2 GB VRAM REMOVED"
+			elif ramchoose > 0:
 				frram(2048)
 				currentram -= 2
-			elif cpuchoose > currentcpu:
+				info.text = "2 GB RAM REMOVED"
+			elif cpuchoose > 0:
 				frthreads(2)
 				currentcpu -= 2
+				info.text = "2 CPU THREAD REMOVED"
 	elif f == 6:
 		f6.visible = true
+		info.text = "SAFE"
 	indicatorupd()
 
 
 func hmainui():
+	cpui.visible = false
+	rami.visible = false
+	vrami.visible = false
 	f1.visible = false
 	f2.visible = false
 	f3.visible = false
@@ -359,12 +385,26 @@ func hmainui():
 	roll.visible = false
 	rollctext.visible = false
 	hstt.visible = false
+	g1.visible = false
+	g2.visible = false
+	g3.visible = false
+	y1.visible = false
+	y2.visible = false
+	y3.visible = false
+	r1.visible = false
+	r2.visible = false
+	r3.visible = false
+	info.visible = false
+
 
 func smainui():
 	roll.visible = true
 	rollctext.visible = true
 	hstt.visible = true
-
+	cpui.visible = true
+	vrami.visible = true
+	rami.visible = true
+	info.visible = true
 
 func gameover():
 	print("holder")
@@ -427,7 +467,7 @@ func indicatorupd():
 		if xz >= 0.7:
 			r2.visible = true
 		elif xz >= 0.4:
-			y2.visilbe = true
+			y2.visible = true
 		else:
 			g2.visible = true
 	else:
@@ -438,7 +478,7 @@ func indicatorupd():
 		if xo >= 0.7:
 			r3.visible = true
 		elif xo >= 0.4:
-			y3.visilbe = true
+			y3.visible = true
 		else:
 			g3.visible = true
 	else:
@@ -450,7 +490,7 @@ func indicatorupd():
 		if xt >= 0.7:
 			r1.visible = true
 		elif xt >= 0.4:
-			y1.visilbe = true
+			y1.visible = true
 		else:
 			g1.visible = true
 	else:
