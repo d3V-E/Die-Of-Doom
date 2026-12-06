@@ -305,10 +305,10 @@ position = Vector2(36.25, 0.25)
 texture = ExtResource("20_adb74")
 
 [node name="Info" type="RichTextLabel" parent="Canvas" unique_id=878132708]
-offset_left = 854.0
-offset_top = 605.0
-offset_right = 1254.0
-offset_bottom = 706.0
+offset_left = 851.0
+offset_top = 495.0
+offset_right = 1252.0
+offset_bottom = 596.0
 theme_override_fonts/normal_font = ExtResource("4_e1cbu")
 theme_override_font_sizes/normal_font_size = 40
 horizontal_alignment = 2
