@@ -168,3 +168,9 @@ texture = ExtResource("7_b02wa")
 lifetime = 1.5
 emission_shape = 3
 emission_rect_extents = Vector2(640, 1)
+
+[node name="Timer" type="Timer" parent="CanvasLayer" unique_id=1677810607]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="CanvasLayer/Timer" to="." method="_on_timer_timeout"]

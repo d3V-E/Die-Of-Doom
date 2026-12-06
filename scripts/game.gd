@@ -7,7 +7,7 @@ extends Node2D
 @onready var vrammv:Sprite2D = $"Canvas/Convert/C VRAM icon"
 @onready var cpumv:Sprite2D = $"Canvas/Convert/C CPU icon"
 @onready var cconf:TextureButton = $Canvas/Convert/Confirm
-
+@onready var ftg = $Canvas/Diff/Te
 
 
 @onready var roll:TextureButton = $Canvas/Roll
@@ -109,6 +109,7 @@ func _ready():
 	nm.pivot_offset = nm.size / 2
 	et.pivot_offset = et.size / 2
 	stats.pivot_offset = stats.size / 2
+	ftg.pivot_offset = ftg.size / 2
 	cconf.pivot_offset = cconf.size / 2
 	roll.pivot_offset = roll.size / 2
 	closrst.pivot_offset = closrst.size / 2
@@ -947,3 +948,19 @@ func _on_et_button_up():
 	tween.tween_property(et , "scale" , Vector2(1 , 1), .1)
 	mode = "ET"
 	df.visible = false
+
+
+
+
+func _on_te_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(ftg , "scale" , Vector2(.9 ,.9), .1)
+
+
+
+
+
+func _on_te_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(ftg , "scale" , Vector2(1 , 1), .1)
+	get_tree().change_scene_to_file("res://scenes/free test.tscn")
