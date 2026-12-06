@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://dmowmv2ecso6c"]
 
+[ext_resource type="Script" uid="uid://b6cau41p7da12" path="res://scenes/instructions.gd" id="1_c00ax"]
 [ext_resource type="Texture2D" uid="uid://bmus5qmp6em6w" path="res://assets/Background.png" id="1_dkfqi"]
+[ext_resource type="Texture2D" uid="uid://bw07o8y52xqj0" path="res://assets/Previous.png" id="3_r7su1"]
+[ext_resource type="Texture2D" uid="uid://fhrfe15q1lxv" path="res://assets/Next.png" id="4_c6be6"]
+[ext_resource type="Texture2D" uid="uid://bor718xas6tyt" path="res://assets/1.png" id="5_i5xgr"]
+[ext_resource type="Texture2D" uid="uid://b0q3d3ru8sbdi" path="res://assets/2.png" id="6_jxpsd"]
+[ext_resource type="Texture2D" uid="uid://bfe7ndv4pgo21" path="res://assets/3.png" id="7_gvtqk"]
+[ext_resource type="Texture2D" uid="uid://bnxfgojnx24sl" path="res://assets/4.png" id="8_iilnc"]
+[ext_resource type="Texture2D" uid="uid://dc4p8rqhmetg1" path="res://assets/5.png" id="9_lxjvu"]
+[ext_resource type="Texture2D" uid="uid://dqhhj1cixkape" path="res://assets/6.png" id="10_klb3h"]
 
 [node name="instructions" type="Node2D" unique_id=1098879376]
+script = ExtResource("1_c00ax")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1206345275]
 
@@ -10,3 +20,63 @@
 position = Vector2(640, 360.24997)
 scale = Vector2(1, 0.2498264)
 texture = ExtResource("1_dkfqi")
+
+[node name="Back" type="TextureButton" parent="CanvasLayer" unique_id=1874138444]
+offset_left = 8.0
+offset_top = 644.0
+offset_right = 76.0
+offset_bottom = 712.0
+texture_normal = ExtResource("3_r7su1")
+stretch_mode = 0
+
+[node name="Next" type="TextureButton" parent="CanvasLayer" unique_id=1442479579]
+offset_left = 1200.0
+offset_top = 644.0
+offset_right = 1268.0
+offset_bottom = 712.0
+texture_normal = ExtResource("4_c6be6")
+stretch_mode = 0
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer" unique_id=1195605548]
+offset_left = 15.0
+offset_top = 268.0
+offset_right = 1257.0
+offset_bottom = 618.0
+theme_override_font_sizes/normal_font_size = 24
+text = "There are 6 die faces which indicates each load
+- +1 Load
+- +2 Load
+- +3 Load
+- -1 Load
+- -2 Load
+- Safe"
+
+[node name="1" type="Sprite2D" parent="CanvasLayer" unique_id=772636836]
+visible = false
+position = Vector2(143, 144)
+texture = ExtResource("5_i5xgr")
+
+[node name="2" type="Sprite2D" parent="CanvasLayer/1" unique_id=418664753]
+position = Vector2(144, 0)
+texture = ExtResource("6_jxpsd")
+
+[node name="3" type="Sprite2D" parent="CanvasLayer/1" unique_id=1728551942]
+position = Vector2(288, 0)
+texture = ExtResource("7_gvtqk")
+
+[node name="4" type="Sprite2D" parent="CanvasLayer/1" unique_id=370484800]
+position = Vector2(432, 0)
+texture = ExtResource("8_iilnc")
+
+[node name="5" type="Sprite2D" parent="CanvasLayer/1" unique_id=2023349718]
+position = Vector2(576, 0)
+texture = ExtResource("9_lxjvu")
+
+[node name="6" type="Sprite2D" parent="CanvasLayer/1" unique_id=1932717634]
+position = Vector2(720, 0)
+texture = ExtResource("10_klb3h")
+
+[connection signal="button_down" from="CanvasLayer/Back" to="." method="_on_back_button_down"]
+[connection signal="button_up" from="CanvasLayer/Back" to="." method="_on_back_button_up"]
+[connection signal="button_down" from="CanvasLayer/Next" to="." method="_on_next_button_down"]
+[connection signal="button_up" from="CanvasLayer/Next" to="." method="_on_next_button_up"]

@@ -1,5 +1,7 @@
 extends Node2D
 
+
+@onready var inst:TextureButton = $Canvas/Diff/Int
 @onready var addmenu = $Canvas/Convert
 @onready var cplus:TextureButton = $Canvas/Convert/Plus
 @onready var cminus:TextureButton = $Canvas/Convert/Minus
@@ -109,6 +111,7 @@ func _ready():
 	nm.pivot_offset = nm.size / 2
 	et.pivot_offset = et.size / 2
 	stats.pivot_offset = stats.size / 2
+	inst.pivot_offset = inst.size / 2
 	ftg.pivot_offset = ftg.size / 2
 	cconf.pivot_offset = cconf.size / 2
 	roll.pivot_offset = roll.size / 2
@@ -964,3 +967,18 @@ func _on_te_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(ftg , "scale" , Vector2(1 , 1), .1)
 	get_tree().change_scene_to_file("res://scenes/free test.tscn")
+
+
+
+
+func _on_int_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(inst , "scale" , Vector2(.9 ,.9), .1)
+
+
+
+
+func _on_int_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(inst , "scale" , Vector2(1 ,1), .1)
+	get_tree().change_scene_to_file("res://scenes/instructions.tscn")

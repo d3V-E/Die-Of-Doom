@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://b4tbxo163bptj" path="res://assets/NM.png" id="30_lhwp2"]
 [ext_resource type="Texture2D" uid="uid://dljctk3katltq" path="res://assets/EXTREME.png" id="31_l40q6"]
 [ext_resource type="Texture2D" uid="uid://dyyly21uy1sok" path="res://assets/Blank.png" id="32_kkokr"]
+[ext_resource type="Texture2D" uid="uid://dhxi8wyq6e2vn" path="res://assets/Instructions.png" id="33_lhwp2"]
 
 [sub_resource type="Animation" id="Animation_pw63i"]
 length = 0.001
@@ -436,6 +437,14 @@ offset_bottom = 346.0
 texture_normal = ExtResource("32_kkokr")
 stretch_mode = 0
 
+[node name="Int" type="TextureButton" parent="Canvas/Diff" unique_id=500755009]
+offset_left = 292.0
+offset_top = 266.0
+offset_right = 523.0
+offset_bottom = 343.0
+texture_normal = ExtResource("33_lhwp2")
+stretch_mode = 0
+
 [connection signal="timeout" from="Canvas/Background/Checker 1 Second" to="." method="_on_checker_1_second_timeout"]
 [connection signal="button_down" from="Canvas/Convert/Plus" to="." method="_on_plus_button_down"]
 [connection signal="button_up" from="Canvas/Convert/Plus" to="." method="_on_plus_button_up"]
@@ -459,3 +468,5 @@ stretch_mode = 0
 [connection signal="button_up" from="Canvas/Diff/ET" to="." method="_on_et_button_up"]
 [connection signal="button_down" from="Canvas/Diff/Te" to="." method="_on_te_button_down"]
 [connection signal="button_up" from="Canvas/Diff/Te" to="." method="_on_te_button_up"]
+[connection signal="button_down" from="Canvas/Diff/Int" to="." method="_on_int_button_down"]
+[connection signal="button_up" from="Canvas/Diff/Int" to="." method="_on_int_button_up"]
