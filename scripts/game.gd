@@ -43,6 +43,11 @@ extends Node2D
 @onready var statui = $"Canvas/Stats UI"
 
 @onready var closrst = $"Canvas/Stats UI/Close"
+@onready var n = $Canvas/Diff/Normal
+@onready var h = $Canvas/Diff/Hard
+@onready var nm = $Canvas/Diff/NM
+@onready var et = $Canvas/Diff/ET
+@onready var df = $Canvas/Diff
 
 
 const save_path = "user://userdata.save"
@@ -99,10 +104,15 @@ func _ready():
 	hstt.text = "-HIGH SCORE = " + str(highroll)
 	cplus.pivot_offset = cplus.size / 2
 	cminus.pivot_offset = cminus.size / 2
+	n.pivot_offset = n.size / 2
+	h.pivot_offset = h.size / 2
+	nm.pivot_offset = nm.size / 2
+	et.pivot_offset = et.size / 2
 	stats.pivot_offset = stats.size / 2
 	cconf.pivot_offset = cconf.size / 2
 	roll.pivot_offset = roll.size / 2
 	closrst.pivot_offset = closrst.size / 2
+	df.visible = true
 	gback.visible = false
 	addmenu.visible = true
 	hmainui()
@@ -867,3 +877,73 @@ func _on_close_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(closrst , "scale" , Vector2(1 ,1) ,.1)
 	statui.visible = false
+
+
+
+
+func _on_normal_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(n , "scale" , Vector2(.9 , .9), .1)
+
+
+
+
+
+func _on_normal_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(n , "scale" , Vector2(1 , 1), .1)
+	mode = "NORMAL"
+	df.visible = false
+
+
+
+
+
+func _on_hard_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(h , "scale" , Vector2(.9, .9), .1)
+
+
+
+
+
+func _on_hard_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(h , "scale" , Vector2(1 , 1), .1)
+	mode = "HARD"
+	df.visible = false
+
+
+
+
+
+func _on_nm_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(nm , "scale" , Vector2(.9 ,.9),.1)
+
+
+
+
+func _on_nm_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(nm , "scale" , Vector2(1 , 1), .1)
+	mode = "NM"
+	df.visible = false
+
+
+
+
+
+func _on_et_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(et , "scale" , Vector2(.9 ,.9), .1)
+
+
+
+
+
+func _on_et_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(et , "scale" , Vector2(1 , 1), .1)
+	mode = "ET"
+	df.visible = false
