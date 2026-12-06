@@ -7,6 +7,6 @@
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1206345275]
 
 [node name="Background" type="Sprite2D" parent="CanvasLayer" unique_id=349506569]
-position = Vector2(640, 360.49997)
-scale = Vector2(1, 0.2496528)
+position = Vector2(640, 360.24997)
+scale = Vector2(1, 0.2498264)
 texture = ExtResource("1_dkfqi")

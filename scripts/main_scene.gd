@@ -150,6 +150,8 @@ func ramalloc():
 	$"Canvas/Convert/Sub Header".text = "RAM ALLOCATION"
 	if mode == "NORMAL":
 		$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
+	if mode == "HARD":
+		$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
 
 
 
@@ -170,13 +172,22 @@ func _on_plus_button_up():
 		if mode == "NORMAL":
 			ramchoose += 1
 			$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
+		if mode == "HARD":
+			ramchoose += 2
+			$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
 	if allocmode == "VRAM":
 		if mode == "NORMAL":
 			vramchoose += 1
 			$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
+		if mode == "HARD":
+			vramchoose += 2
+			$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
 	if allocmode == "CPU":
 		if mode == "NORMAL":
 			cpuchoose += 1
+			$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
+		if mode == "HARD":
+			cpuchoose += 2
 			$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
 
 
@@ -201,15 +212,27 @@ func _on_minus_button_up():
 			if ramchoose > 0:
 				ramchoose -= 1
 				$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
+		if mode == "HARD":
+			if ramchoose > 1:
+				ramchoose -= 2
+				$Canvas/Convert/Quantity.text = str(ramchoose) + " GB"
 	if allocmode == "VRAM":
 		if mode == "NORMAL":
 			if vramchoose > 0:
 				vramchoose -= 1
 				$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
+		if mode == "HARD":
+			if vramchoose > 1:
+				vramchoose -= 2
+				$Canvas/Convert/Quantity.text = str(vramchoose) + " GB"
 	if allocmode == "CPU":
 		if mode == "NORMAL":
 			if cpuchoose > 0:
 				cpuchoose -= 1
+				$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
+		if mode == "HARD":
+			if cpuchoose > 1:
+				cpuchoose -= 2
 				$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
 
 
@@ -309,6 +332,24 @@ func rolldie():
 				info.text = str(y) + " CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
+		if mode == "HARD":
+			if vramchoose > currentvram:
+				var y = min(2 , vramchoose - currentvram)
+				addvram(y * 1024)
+				currentvram += y
+				info.text = str(y) + " GB VRAM ADDED"
+			elif ramchoose > currentram:
+				var y = min(2 , ramchoose - currentram)
+				addram(y * 1024)
+				currentram += y
+				info.text = str(y) + " GB RAM ADDED"
+			elif cpuchoose > currentcpu:
+				var y = min(2 , cpuchoose - currentcpu)
+				addthread(y * 1)
+				currentcpu += y
+				info.text = str(y) + " CPU THREAD ADDED"
+			elif cpuchoose == 0:
+				gameover()
 	elif f == 2:
 		f2.visible = true
 		if mode == "NORMAL":
@@ -324,6 +365,24 @@ func rolldie():
 				info.text = str(y) + " GB RAM ADDED"
 			elif cpuchoose > currentcpu:
 				var y = min(2 , cpuchoose - currentcpu)
+				addthread(y * 1)
+				currentcpu += y
+				info.text = str(y) + " CPU THREAD ADDED"
+			elif cpuchoose == 0:
+				gameover()
+		if mode == "HARD":
+			if vramchoose > currentvram:
+				var y = min(4 , vramchoose - currentvram)
+				addvram(y * 1024)
+				currentvram += y
+				info.text = str(y) + " GB VRAM ADDED"
+			elif ramchoose > currentram:
+				var y = min(4 , ramchoose - currentram)
+				addram(y * 1024)
+				currentram += y
+				info.text = str(y) + " GB RAM ADDED"
+			elif cpuchoose > currentcpu:
+				var y = min(4 , cpuchoose - currentcpu)
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
@@ -349,12 +408,29 @@ func rolldie():
 				info.text = str(y) + " CPU THREAD ADDED"
 			elif cpuchoose == 0:
 				gameover()
+		if mode == "HARD":
+			if vramchoose > currentvram:
+				var y = min(6 , vramchoose - currentvram)
+				addvram(y * 1024)
+				currentvram += y
+				info.text = str(y) + " GB VRAM ADDED"
+			elif ramchoose > currentram:
+				var y = min(6 , ramchoose - currentram)
+				addram(y * 1024)
+				currentram += y
+				info.text = str(y) + " GB RAM ADDED"
+			elif cpuchoose > currentcpu:
+				var y = min(6 , cpuchoose - currentcpu)
+				addthread(y * 1)
+				currentcpu += y
+				info.text = str(y) + " CPU THREAD ADDED"
+			elif cpuchoose == 0:
+				gameover()
 	elif f == 4:
 		f4.visible = true
 		if mode == "NORMAL":
 			if vramchoose > 0:
 				frvram(1024)
-				currentvram -= 1
 				info.text = "1 GB VRAM REMOVED"
 			elif ramchoose > 0:
 				frram(1024)
@@ -364,12 +440,9 @@ func rolldie():
 				frthreads(1)
 				currentcpu -= 1
 				info.text = "1 CPU THREAD REMOVED"
-	elif f == 5:
-		f5.visible = true
-		if mode == "NORMAL":
+		if mode == "HARD":
 			if vramchoose > 0:
 				frvram(2048)
-				currentvram -= 2
 				info.text = "2 GB VRAM REMOVED"
 			elif ramchoose > 0:
 				frram(2048)
@@ -379,6 +452,32 @@ func rolldie():
 				frthreads(2)
 				currentcpu -= 2
 				info.text = "2 CPU THREAD REMOVED"
+	elif f == 5:
+		f5.visible = true
+		if mode == "NORMAL":
+			if vramchoose > 0:
+				frvram(2048)
+				info.text = "2 GB VRAM REMOVED"
+			elif ramchoose > 0:
+				frram(2048)
+				currentram -= 2
+				info.text = "2 GB RAM REMOVED"
+			elif cpuchoose > 0:
+				frthreads(2)
+				currentcpu -= 2
+				info.text = "2 CPU THREAD REMOVED"
+		if mode == "HARD":
+			if vramchoose > 0:
+				frvram(4096)
+				info.text = "4 GB VRAM REMOVED"
+			elif ramchoose > 0:
+				frram(4096)
+				currentram -= 4
+				info.text = "4 GB RAM REMOVED"
+			elif cpuchoose > 0:
+				frthreads(4)
+				currentcpu -= 4
+				info.text = "4 CPU THREAD REMOVED"
 	elif f == 6:
 		f6.visible = true
 		info.text = "SAFE"
@@ -440,7 +539,8 @@ func frvram(vramf :int):
 	for g in range(vramfg):
 		if vramunit.size() > 0:
 			vramunit.pop_back()
-			currentvram = max(0 , currentvram - 1)
+	@warning_ignore("integer_division")
+	currentvram = max(0 , currentvram - (vramf / 1024))
 
 
 func frthreads(threadsf :int):
