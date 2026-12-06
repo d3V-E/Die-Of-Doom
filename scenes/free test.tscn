@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://dym6ajwn05joc"]
+
+[ext_resource type="Script" uid="uid://c4exd2u6yb1f5" path="res://scripts/main_scene.gd" id="1_70epj"]
+[ext_resource type="Texture2D" uid="uid://bmus5qmp6em6w" path="res://assets/Background.png" id="2_r2hdh"]
+[ext_resource type="FontFile" uid="uid://c23aew1wj6p5r" path="res://assets/VT323-Regular.ttf" id="4_c8yvf"]
+[ext_resource type="Texture2D" uid="uid://cabyf4cqb8so6" path="res://assets/RAM icon.png" id="7_p0edg"]
+[ext_resource type="Texture2D" uid="uid://b0k6wsugn5akh" path="res://assets/CPU icon.png" id="8_iyuix"]
+[ext_resource type="Texture2D" uid="uid://dmyxi5jqyc6or" path="res://assets/VRAM icon.png" id="9_wfw2k"]
+[ext_resource type="Texture2D" uid="uid://bor718xas6tyt" path="res://assets/1.png" id="11_8hf3a"]
+[ext_resource type="Texture2D" uid="uid://b0q3d3ru8sbdi" path="res://assets/2.png" id="12_n8nck"]
+[ext_resource type="Texture2D" uid="uid://bfe7ndv4pgo21" path="res://assets/3.png" id="13_uy3lq"]
+[ext_resource type="Texture2D" uid="uid://bnxfgojnx24sl" path="res://assets/4.png" id="14_1nffl"]
+[ext_resource type="Texture2D" uid="uid://dc4p8rqhmetg1" path="res://assets/5.png" id="15_oqspt"]
+[ext_resource type="Texture2D" uid="uid://dqhhj1cixkape" path="res://assets/6.png" id="16_ipxvq"]
+[ext_resource type="Texture2D" uid="uid://dqybdmvc7ekdy" path="res://assets/Roll Button.png" id="17_k0hon"]
+[ext_resource type="Texture2D" uid="uid://bot7n84cq86kq" path="res://assets/Green.png" id="18_4s30p"]
+[ext_resource type="Texture2D" uid="uid://ckaae0v0scflt" path="res://assets/Yellow.png" id="19_x8gna"]
+[ext_resource type="Texture2D" uid="uid://bos326lpi8l0y" path="res://assets/Red.png" id="20_cpobe"]
+[ext_resource type="Texture2D" uid="uid://1prvuchp68ve" path="res://assets/Background op1.png" id="21_60r56"]
+[ext_resource type="Texture2D" uid="uid://demkxvhcp52oa" path="res://assets/Temp Holder.png" id="22_x5upu"]
+[ext_resource type="Texture2D" uid="uid://ddxv3oplmpu2m" path="res://assets/Shop Option.png" id="23_kkyyf"]
+[ext_resource type="Texture2D" uid="uid://bglkjkncjp5tl" path="res://assets/Close.png" id="24_nc8j7"]
+
+[sub_resource type="Animation" id="Animation_pw63i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(640, -720)]
+}
+
+[sub_resource type="Animation" id="Animation_7ykc4"]
+resource_name = "Stage 1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(640, -720), Vector2(640, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pu3yx"]
+resource_name = "Stage 2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(640, 0), Vector2(640, 720)]
+}
+
+[sub_resource type="Animation" id="Animation_gubc5"]
+resource_name = "Stage 3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(640, 720), Vector2(640, 1440)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rt2n2"]
+_data = {
+&"RESET": SubResource("Animation_pw63i"),
+&"Stage 1": SubResource("Animation_7ykc4"),
+&"Stage 2": SubResource("Animation_pu3yx"),
+&"Stage 3": SubResource("Animation_gubc5")
+}
+
+[node name="Main Scene" type="Node2D" unique_id=1019191158]
+script = ExtResource("1_70epj")
+
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=943554332]
+
+[node name="Background" type="Sprite2D" parent="Canvas" unique_id=666358161]
+position = Vector2(640, -720)
+texture = ExtResource("2_r2hdh")
+
+[node name="Background Animation" type="AnimationPlayer" parent="Canvas/Background" unique_id=419592237]
+libraries/ = SubResource("AnimationLibrary_rt2n2")
+
+[node name="Checker 1 Second" type="Timer" parent="Canvas/Background" unique_id=41452248]
+autostart = true
+
+[node name="1" type="Sprite2D" parent="Canvas" unique_id=407265972]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("11_8hf3a")
+
+[node name="2" type="Sprite2D" parent="Canvas" unique_id=789737750]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("12_n8nck")
+
+[node name="3" type="Sprite2D" parent="Canvas" unique_id=627367843]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("13_uy3lq")
+
+[node name="4" type="Sprite2D" parent="Canvas" unique_id=979835539]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("14_1nffl")
+
+[node name="5" type="Sprite2D" parent="Canvas" unique_id=24812385]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("15_oqspt")
+
+[node name="6" type="Sprite2D" parent="Canvas" unique_id=779896487]
+position = Vector2(640, 360)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("16_ipxvq")
+
+[node name="Roll" type="TextureButton" parent="Canvas" unique_id=1910211166]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -190.0
+offset_right = 134.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("17_k0hon")
+stretch_mode = 0
+
+[node name="Roll Counter" type="RichTextLabel" parent="Canvas" unique_id=228698732]
+offset_left = 11.0
+offset_top = 12.0
+offset_right = 588.0
+offset_bottom = 117.0
+theme_override_fonts/normal_font = ExtResource("4_c8yvf")
+theme_override_font_sizes/normal_font_size = 70
+text = "0"
+vertical_alignment = 1
+
+[node name="CpuIcon" type="Sprite2D" parent="Canvas" unique_id=1968809164]
+position = Vector2(61.5, 516.5)
+scale = Vector2(2, 2)
+texture = ExtResource("8_iyuix")
+
+[node name="Greenc" type="Sprite2D" parent="Canvas/CpuIcon" unique_id=1571532822]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("18_4s30p")
+
+[node name="Greenc2" type="Sprite2D" parent="Canvas/CpuIcon" unique_id=1133978636]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("19_x8gna")
+
+[node name="Greenc3" type="Sprite2D" parent="Canvas/CpuIcon" unique_id=1801245087]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("20_cpobe")
+
+[node name="RamIcon" type="Sprite2D" parent="Canvas" unique_id=133208503]
+position = Vector2(61.5, 588.5)
+scale = Vector2(2, 2)
+texture = ExtResource("7_p0edg")
+
+[node name="Greenr" type="Sprite2D" parent="Canvas/RamIcon" unique_id=280134212]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("18_4s30p")
+
+[node name="Greenr2" type="Sprite2D" parent="Canvas/RamIcon" unique_id=202571275]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("19_x8gna")
+
+[node name="Greenr3" type="Sprite2D" parent="Canvas/RamIcon" unique_id=746445130]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("20_cpobe")
+
+[node name="GpuIcon" type="Sprite2D" parent="Canvas" unique_id=819176609]
+position = Vector2(61.5, 660.5)
+scale = Vector2(2, 2)
+texture = ExtResource("9_wfw2k")
+
+[node name="Greenv" type="Sprite2D" parent="Canvas/GpuIcon" unique_id=1323974761]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("18_4s30p")
+
+[node name="Greenv2" type="Sprite2D" parent="Canvas/GpuIcon" unique_id=652575997]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("19_x8gna")
+
+[node name="Greenv3" type="Sprite2D" parent="Canvas/GpuIcon" unique_id=1773817558]
+position = Vector2(36.25, 0.25)
+texture = ExtResource("20_cpobe")
+
+[node name="Info" type="RichTextLabel" parent="Canvas" unique_id=878132708]
+offset_left = 854.0
+offset_top = 605.0
+offset_right = 1254.0
+offset_bottom = 706.0
+theme_override_fonts/normal_font = ExtResource("4_c8yvf")
+theme_override_font_sizes/normal_font_size = 40
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BackgroundOp1" type="Sprite2D" parent="Canvas" unique_id=1354213139]
+visible = false
+position = Vector2(640, 360)
+texture = ExtResource("21_60r56")
+
+[node name="GameOver Text" type="RichTextLabel" parent="Canvas/BackgroundOp1" unique_id=1467192613]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -827.0
+offset_top = -423.5
+offset_right = -453.0
+offset_bottom = -296.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_c8yvf")
+theme_override_font_sizes/normal_font_size = 60
+text = "-GAME OVER-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="TextureButton" parent="Canvas" unique_id=1177706206]
+offset_left = 1176.0
+offset_top = 616.0
+offset_right = 1252.0
+offset_bottom = 692.0
+texture_normal = ExtResource("22_x5upu")
+stretch_mode = 0
+
+[node name="Stats UI" type="Sprite2D" parent="Canvas" unique_id=190101002]
+visible = false
+position = Vector2(640, 411.00003)
+scale = Vector2(2.9833333, 2.9833336)
+texture = ExtResource("23_kkyyf")
+
+[node name="Content" type="RichTextLabel" parent="Canvas/Stats UI" unique_id=1319499277]
+offset_left = -96.871506
+offset_top = -32.17878
+offset_right = 96.5363
+offset_bottom = 55.418983
+
+[node name="Header" type="RichTextLabel" parent="Canvas/Stats UI" unique_id=1963883605]
+offset_left = -96.871506
+offset_top = -54.30168
+offset_right = 96.5363
+offset_bottom = -30.16761
+text = "DEVICE INFO"
+
+[node name="Close" type="TextureButton" parent="Canvas/Stats UI" unique_id=156335597]
+offset_left = 63.016754
+offset_top = -54.636875
+offset_right = 95.865906
+offset_bottom = -21.96648
+texture_normal = ExtResource("24_nc8j7")
+stretch_mode = 0
+
+[connection signal="timeout" from="Canvas/Background/Checker 1 Second" to="." method="_on_checker_1_second_timeout"]
+[connection signal="button_down" from="Canvas/Roll" to="." method="_on_roll_button_down"]
+[connection signal="button_up" from="Canvas/Roll" to="." method="_on_roll_button_up"]
+[connection signal="button_down" from="Canvas/Stats" to="." method="_on_stats_button_down"]
+[connection signal="button_up" from="Canvas/Stats" to="." method="_on_stats_button_up"]
+[connection signal="button_down" from="Canvas/Stats UI/Close" to="." method="_on_close_button_down"]
+[connection signal="button_up" from="Canvas/Stats UI/Close" to="." method="_on_close_button_up"]
