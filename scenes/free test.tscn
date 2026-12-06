@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://c23aew1wj6p5r" path="res://assets/VT323-Regular.ttf" id="4_c8yvf"]
 [ext_resource type="Texture2D" uid="uid://cabyf4cqb8so6" path="res://assets/RAM icon.png" id="7_p0edg"]
 [ext_resource type="Texture2D" uid="uid://b0k6wsugn5akh" path="res://assets/CPU icon.png" id="8_iyuix"]
+[ext_resource type="Texture2D" uid="uid://bat3jumrwlupu" path="res://assets/Header.png" id="9_3t1hu"]
 [ext_resource type="Texture2D" uid="uid://dmyxi5jqyc6or" path="res://assets/VRAM icon.png" id="9_wfw2k"]
 [ext_resource type="Texture2D" uid="uid://bor718xas6tyt" path="res://assets/1.png" id="11_8hf3a"]
 [ext_resource type="Texture2D" uid="uid://b0q3d3ru8sbdi" path="res://assets/2.png" id="12_n8nck"]
@@ -133,6 +134,10 @@ texture = ExtResource("15_oqspt")
 position = Vector2(640, 360)
 scale = Vector2(1.75, 1.75)
 texture = ExtResource("16_ipxvq")
+
+[node name="Header" type="Sprite2D" parent="Canvas" unique_id=1220243794]
+position = Vector2(640, 85)
+texture = ExtResource("9_3t1hu")
 
 [node name="Roll" type="TextureButton" parent="Canvas" unique_id=1910211166]
 anchors_preset = 7

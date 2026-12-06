@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://biigwwdqi7odf"]
 
-[ext_resource type="Script" uid="uid://c4exd2u6yb1f5" path="res://scripts/main_scene.gd" id="1_pw63i"]
+[ext_resource type="Script" uid="uid://bjs22r3w2k3hj" path="res://scripts/game.gd" id="1_pgk25"]
 [ext_resource type="Texture2D" uid="uid://bmus5qmp6em6w" path="res://assets/Background.png" id="1_w2twt"]
 [ext_resource type="Texture2D" uid="uid://dcgagokyboc07" path="res://assets/Convert.png" id="3_6wevv"]
 [ext_resource type="FontFile" uid="uid://c23aew1wj6p5r" path="res://assets/VT323-Regular.ttf" id="4_e1cbu"]
@@ -17,13 +17,20 @@
 [ext_resource type="Texture2D" uid="uid://dc4p8rqhmetg1" path="res://assets/5.png" id="15_xdqt8"]
 [ext_resource type="Texture2D" uid="uid://dqhhj1cixkape" path="res://assets/6.png" id="16_adb74"]
 [ext_resource type="Texture2D" uid="uid://dqybdmvc7ekdy" path="res://assets/Roll Button.png" id="17_58gk3"]
+[ext_resource type="Texture2D" uid="uid://bat3jumrwlupu" path="res://assets/Header.png" id="17_k67gn"]
+[ext_resource type="Texture2D" uid="uid://bbgmdcw7ynsti" path="res://assets/Line Break.png" id="18_k3g67"]
 [ext_resource type="Texture2D" uid="uid://bot7n84cq86kq" path="res://assets/Green.png" id="18_k6f3i"]
+[ext_resource type="Texture2D" uid="uid://b8ktt2x2m25ta" path="res://assets/Header HH.png" id="19_4bgka"]
 [ext_resource type="Texture2D" uid="uid://ckaae0v0scflt" path="res://assets/Yellow.png" id="19_xdqt8"]
 [ext_resource type="Texture2D" uid="uid://bos326lpi8l0y" path="res://assets/Red.png" id="20_adb74"]
 [ext_resource type="Texture2D" uid="uid://1prvuchp68ve" path="res://assets/Background op1.png" id="21_xdqt8"]
-[ext_resource type="Texture2D" uid="uid://demkxvhcp52oa" path="res://assets/Temp Holder.png" id="22_58gk3"]
+[ext_resource type="Texture2D" uid="uid://bykxh4ytjfddh" path="res://assets/Stats.png" id="22_to7gp"]
 [ext_resource type="Texture2D" uid="uid://ddxv3oplmpu2m" path="res://assets/Shop Option.png" id="23_to7gp"]
 [ext_resource type="Texture2D" uid="uid://bglkjkncjp5tl" path="res://assets/Close.png" id="24_to7gp"]
+[ext_resource type="Texture2D" uid="uid://cbdssyxi3sgjy" path="res://assets/Normal.png" id="28_pgk25"]
+[ext_resource type="Texture2D" uid="uid://hqjvolkf5w3x" path="res://assets/Hard.png" id="29_kkokr"]
+[ext_resource type="Texture2D" uid="uid://b4tbxo163bptj" path="res://assets/NM.png" id="30_lhwp2"]
+[ext_resource type="Texture2D" uid="uid://dljctk3katltq" path="res://assets/EXTREME.png" id="31_l40q6"]
 
 [sub_resource type="Animation" id="Animation_pw63i"]
 length = 0.001
@@ -94,7 +101,7 @@ _data = {
 }
 
 [node name="Main Scene" type="Node2D" unique_id=1019191158]
-script = ExtResource("1_pw63i")
+script = ExtResource("1_pgk25")
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=943554332]
 
@@ -217,6 +224,18 @@ texture = ExtResource("15_xdqt8")
 position = Vector2(640, 360)
 scale = Vector2(1.75, 1.75)
 texture = ExtResource("16_adb74")
+
+[node name="Header" type="Sprite2D" parent="Canvas" unique_id=1094118170]
+position = Vector2(640, 85)
+texture = ExtResource("17_k67gn")
+
+[node name="LineBreak" type="Sprite2D" parent="Canvas" unique_id=1973595548]
+position = Vector2(640, 171)
+texture = ExtResource("18_k3g67")
+
+[node name="HeaderHh" type="Sprite2D" parent="Canvas" unique_id=1892837373]
+position = Vector2(206, 132)
+texture = ExtResource("19_4bgka")
 
 [node name="Roll" type="TextureButton" parent="Canvas" unique_id=1910211166]
 anchors_preset = 7
@@ -342,7 +361,7 @@ offset_left = 1176.0
 offset_top = 616.0
 offset_right = 1252.0
 offset_bottom = 692.0
-texture_normal = ExtResource("22_58gk3")
+texture_normal = ExtResource("22_to7gp")
 stretch_mode = 0
 
 [node name="Stats UI" type="Sprite2D" parent="Canvas" unique_id=190101002]
@@ -370,6 +389,42 @@ offset_top = -54.636875
 offset_right = 95.865906
 offset_bottom = -21.96648
 texture_normal = ExtResource("24_to7gp")
+stretch_mode = 0
+
+[node name="Diff" type="Sprite2D" parent="Canvas" unique_id=1857576698]
+position = Vector2(640, 360)
+texture = ExtResource("21_xdqt8")
+
+[node name="Normal" type="TextureButton" parent="Canvas/Diff" unique_id=145173595]
+offset_left = -619.0
+offset_top = -9.0
+offset_right = -392.0909
+offset_bottom = 69.0
+texture_normal = ExtResource("28_pgk25")
+stretch_mode = 0
+
+[node name="Hard" type="TextureButton" parent="Canvas/Diff" unique_id=1719410060]
+offset_left = -619.0
+offset_top = 84.0
+offset_right = -392.0909
+offset_bottom = 162.0
+texture_normal = ExtResource("29_kkokr")
+stretch_mode = 0
+
+[node name="NM" type="TextureButton" parent="Canvas/Diff" unique_id=622872841]
+offset_left = -619.0
+offset_top = 174.0
+offset_right = -392.0909
+offset_bottom = 252.0
+texture_normal = ExtResource("30_lhwp2")
+stretch_mode = 0
+
+[node name="ET" type="TextureButton" parent="Canvas/Diff" unique_id=1639844917]
+offset_left = -619.0
+offset_top = 262.0
+offset_right = -392.0909
+offset_bottom = 340.0
+texture_normal = ExtResource("31_l40q6")
 stretch_mode = 0
 
 [connection signal="timeout" from="Canvas/Background/Checker 1 Second" to="." method="_on_checker_1_second_timeout"]
