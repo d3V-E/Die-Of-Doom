@@ -18,3 +18,13 @@ Ensure your device is fine and monitor it and its temperature
 
 This game is meant to use your system resources
 
+This game also shows your device information , cpu and gpu name
+
+This game is simple (this is how it works):
+
+-CPU filler by repeating math equations
+
+-GPU filler by looping the rendering of an invisible image on the background
+
+-RAM filler by filling it with data
+
