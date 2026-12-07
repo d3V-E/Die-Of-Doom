@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://bnxfgojnx24sl" path="res://assets/4.png" id="8_iilnc"]
 [ext_resource type="Texture2D" uid="uid://dc4p8rqhmetg1" path="res://assets/5.png" id="9_lxjvu"]
 [ext_resource type="Texture2D" uid="uid://dqhhj1cixkape" path="res://assets/6.png" id="10_klb3h"]
+[ext_resource type="Texture2D" uid="uid://cbdssyxi3sgjy" path="res://assets/Normal.png" id="11_lxjvu"]
+[ext_resource type="Texture2D" uid="uid://hqjvolkf5w3x" path="res://assets/Hard.png" id="12_klb3h"]
+[ext_resource type="Texture2D" uid="uid://b4tbxo163bptj" path="res://assets/NM.png" id="13_2dl3f"]
+[ext_resource type="Texture2D" uid="uid://dljctk3katltq" path="res://assets/EXTREME.png" id="14_65goo"]
 
 [node name="instructions" type="Node2D" unique_id=1098879376]
 script = ExtResource("1_c00ax")
@@ -43,13 +47,14 @@ offset_top = 268.0
 offset_right = 1257.0
 offset_bottom = 618.0
 theme_override_font_sizes/normal_font_size = 24
-text = "There are 6 die faces which indicates each load
-- +1 Load
-- +2 Load
-- +3 Load
-- -1 Load
-- -2 Load
-- Safe"
+text = "LOADS
+Normal = +1 , +2 , +3 loads
+
+Hard = +2 , +3 , +4 loads 
+
+Nightmare = +3 , +4 , +5 loads
+
+Extreme = +4 , +5 , +6 loads"
 
 [node name="1" type="Sprite2D" parent="CanvasLayer" unique_id=772636836]
 visible = false
@@ -75,6 +80,30 @@ texture = ExtResource("9_lxjvu")
 [node name="6" type="Sprite2D" parent="CanvasLayer/1" unique_id=1932717634]
 position = Vector2(720, 0)
 texture = ExtResource("10_klb3h")
+
+[node name="Normal" type="Sprite2D" parent="CanvasLayer" unique_id=408459194]
+visible = false
+position = Vector2(111, 62)
+scale = Vector2(1.65625, 1.65625)
+texture = ExtResource("11_lxjvu")
+
+[node name="Hard" type="Sprite2D" parent="CanvasLayer" unique_id=650549837]
+visible = false
+position = Vector2(111, 126)
+scale = Vector2(1.65625, 1.65625)
+texture = ExtResource("12_klb3h")
+
+[node name="NM" type="Sprite2D" parent="CanvasLayer" unique_id=216217435]
+visible = false
+position = Vector2(111, 190)
+scale = Vector2(1.65625, 1.65625)
+texture = ExtResource("13_2dl3f")
+
+[node name="ET" type="Sprite2D" parent="CanvasLayer" unique_id=77503796]
+visible = false
+position = Vector2(279, 62.000004)
+scale = Vector2(1.65625, 1.65625)
+texture = ExtResource("14_65goo")
 
 [connection signal="button_down" from="CanvasLayer/Back" to="." method="_on_back_button_down"]
 [connection signal="button_up" from="CanvasLayer/Back" to="." method="_on_back_button_up"]
