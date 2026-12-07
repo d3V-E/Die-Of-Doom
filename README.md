@@ -28,3 +28,7 @@ This game is simple (this is how it works):
 
 -RAM filler by filling it with data
 
+More the device it has the more you can allocate for the game
+
+Warning
+DO NOT allocate more than the device has and ensure there is a buffer zone
