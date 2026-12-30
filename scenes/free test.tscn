@@ -283,7 +283,6 @@ offset_bottom = -21.96648
 texture_normal = ExtResource("24_nc8j7")
 stretch_mode = 0
 
-[connection signal="timeout" from="Canvas/Background/Checker 1 Second" to="." method="_on_checker_1_second_timeout"]
 [connection signal="button_down" from="Canvas/Roll" to="." method="_on_roll_button_down"]
 [connection signal="button_up" from="Canvas/Roll" to="." method="_on_roll_button_up"]
 [connection signal="button_down" from="Canvas/Stats" to="." method="_on_stats_button_down"]

@@ -290,7 +290,7 @@ func _on_minus_button_up():
 			if cpuchoose > 1:
 				cpuchoose -= 2
 				$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
-		if mode == "HARD":
+		if mode == "NM":
 			if cpuchoose > 2:
 				cpuchoose -= 3
 				$Canvas/Convert/Quantity.text = str(cpuchoose) + " THREADS"
@@ -406,7 +406,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "HARD":
 			if vramchoose > currentvram:
@@ -424,7 +426,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "NM":
 			if vramchoose > currentvram:
@@ -442,7 +446,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "ET":
 			if vramchoose > currentvram:
@@ -460,7 +466,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 	elif f == 2:
 		f2.visible = true
@@ -480,7 +488,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "HARD":
 			if vramchoose > currentvram:
@@ -498,7 +508,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "NM":
 			if vramchoose > currentvram:
@@ -516,7 +528,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "ET":
 			if vramchoose > currentvram:
@@ -534,7 +548,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 	elif f == 3:
 		f3.visible = true
@@ -554,7 +570,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "HARD":
 			if vramchoose > currentvram:
@@ -572,7 +590,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "NM":
 			if vramchoose > currentvram:
@@ -590,7 +610,9 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 		if mode == "ET":
 			if vramchoose > currentvram:
@@ -608,108 +630,94 @@ func rolldie():
 				addthread(y * 1)
 				currentcpu += y
 				info.text = str(y) + " CPU THREAD ADDED"
-			elif cpuchoose == 0:
+			elif currentram >= ramchoose and currentvram >= vramchoose and currentcpu >= cpuchoose:
+				info.text = "ALL CAPS REACHED"
+			elif currentcpu <= 0 and currentram <= 0 and currentvram <= 0:
 				gameover()
 	elif f == 4:
 		f4.visible = true
 		if mode == "NORMAL":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(1024)
 				info.text = "1 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(1024)
-				currentram -= 1
 				info.text = "1 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(1)
-				currentcpu -= 1
 				info.text = "1 CPU THREAD REMOVED"
 		if mode == "HARD":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(2048)
 				info.text = "2 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(2048)
-				currentram -= 2
 				info.text = "2 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(2)
-				currentcpu -= 2
 				info.text = "2 CPU THREAD REMOVED"
 		if mode == "NM":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(3072)
 				info.text = "3 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(3072)
-				currentram -= 3
 				info.text = "3 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(3)
-				currentcpu -= 3
 				info.text = "3 CPU THREAD REMOVED"
 		if mode == "ET":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(4096)
 				info.text = "4 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(4096)
-				currentram -= 4
 				info.text = "4 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(4)
-				currentcpu -= 4
 				info.text = "4 CPU THREAD REMOVED"
 	elif f == 5:
 		f5.visible = true
 		if mode == "NORMAL":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(2048)
 				info.text = "2 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(2048)
-				currentram -= 2
 				info.text = "2 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(2)
-				currentcpu -= 2
 				info.text = "2 CPU THREAD REMOVED"
 		if mode == "HARD":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(4096)
 				info.text = "4 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(4096)
-				currentram -= 4
 				info.text = "4 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(4)
-				currentcpu -= 4
 				info.text = "4 CPU THREAD REMOVED"
 		if mode == "NM":
-			if vramchoose > 0:
+			if currentvram > 0:
 				frvram(5120)
 				info.text = "5 GB VRAM REMOVED"
-			elif ramchoose > 0:
+			elif currentram > 0:
 				frram(5120)
-				currentram -= 5
 				info.text = "5 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(5)
-				currentcpu -= 5
 				info.text = "5 CPU THREAD REMOVED"
 		if mode == "ET":
-			if vramchoose > 0:
-				frvram(6148)
+			if currentvram > 0:
+				frvram(6144)
 				info.text = "6 GB VRAM REMOVED"
-			elif ramchoose > 0:
-				frram(6148)
-				currentram -= 6
+			elif currentram > 0:
+				frram(6144)
 				info.text = "6 GB RAM REMOVED"
-			elif cpuchoose > 0:
+			elif currentcpu > 0:
 				frthreads(6)
-				currentcpu -= 6
-				info.text = "5 CPU THREAD REMOVED"
+				info.text = "6 CPU THREAD REMOVED"
 	elif f == 6:
 		f6.visible = true
 		info.text = "SAFE"
@@ -881,6 +889,7 @@ func _on_close_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(closrst , "scale" , Vector2(1 ,1) ,.1)
 	statui.visible = false
+	smainui()
 
 
 
