@@ -32,3 +32,7 @@ More the device it has the more you can allocate for the game
 
 Warning
 DO NOT allocate more than the device has and ensure there is a buffer zone
+
+
+<img width="713" height="390" alt="image" src="https://github.com/user-attachments/assets/b1d20029-3d7f-424d-8c20-2f58c25d098d" />
+
